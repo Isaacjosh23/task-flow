@@ -1,73 +1,50 @@
-# React + TypeScript + Vite
+# TaskFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, responsive task manager built with React and TypeScript. You can add tasks with due dates, track your progress, and filter by status. Tasks are saved in the browser, so they're still there next time.
 
-Currently, two official plugins are available:
+**Live demo:** [task-flow-azure-alpha.vercel.app](https://task-flow-azure-alpha.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Add, complete and delete tasks**, each with a due date chosen from a calendar picker.
+- **Progress tracking**: a progress bar shows how much of your list is done.
+- **Filters**: All, Active and Completed, plus "clear completed".
+- **Saved between visits**: tasks are stored in `localStorage`.
+- **Responsive layouts**: a table view on desktop and a card list on mobile.
+- **Reusable UI components**: Button, Card, Checkbox, Dropdown, Popover, Calendar, Progress and Table, built on Base UI and styled with Tailwind using variants (`class-variance-authority`).
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Layer | Technology |
+| --- | --- |
+| Framework | React 19, TypeScript, Vite |
+| Styling | Tailwind CSS v4, class-variance-authority, tailwind-merge |
+| UI building blocks | Base UI, react-day-picker, lucide-react |
+| Dates | date-fns |
+| State | React Context |
+| Hosting | Vercel |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Project structure
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/context/TaskContext.tsx   # task state, filters, localStorage persistence
+src/components/todo-form/     # add-task form with date picker
+src/components/todo-list/     # desktop table and mobile list
+src/components/ui/            # reusable component library
+src/types/                    # shared TypeScript types
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Running it locally
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/Isaacjosh23/task-flow.git
+cd task-flow
+npm install
+npm run dev   # http://localhost:5173
 ```
+
+---
+
+Built by **Ebhamen Joshua Isaac** · [GitHub](https://github.com/Isaacjosh23) · [LinkedIn](https://www.linkedin.com/in/joshua-ebhamen-4904aa344)
